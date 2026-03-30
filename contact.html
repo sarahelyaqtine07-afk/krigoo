@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+    font-family: 'Playfair Disaplay', serif;
+    margin: 0;
+    background: #ffffff; 
+    color: #000;
+}
+
+header {
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: #1a3f66;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+header h1 i {
+    margin-right: 10px;
+    color: #1a3f66;
+    animation: float 2s ease-in-out infinite;
+}
+
+
+header::before, header::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(26, 63, 102, 0.1);
+    width: 100px;
+    height: 100px;
+    animation: moveCircle 8s linear infinite;
+    z-index: 0;
+}
+header::after {
+    width: 150px;
+    height: 150px;
+    top: 20px;
+    left: 80%;
+    animation-duration: 12s;
+}
+h1:hover{
+    color: #0c2540;
+    transform: scale(1.05);
+}
+
+@keyframes moveCircle {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-30px, 30px); }
+    100% { transform: translate(0, 0); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    padding: 0 15px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    flex: 1 1 250px;
+    min-width: 250px;
+    max-width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 15px 30px #1a3f66;
+    background: #e0e0e0;
+}
+
+.card h2 {
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.card h2 i {
+    margin-right: 10px;
+    color: #1a3f66;
+    animation: float 2s ease-in-out infinite;
+
+}
+
+.card p, .card ul {
+    padding: 15px;
+    line-height: 1.6;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.05);
+}
+
+.card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.card ul li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease;
+}
+
+.card ul li i {
+    margin-right: 10px;
+    color: #1a3f66;
+    animation: float 2s ease-in-out infinite;
+}
+
+.card ul li:hover {
+    transform: translateX(5px);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fa-solid fa-car"></i>À propos de nous</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2><i class="fa-solid fa-building"></i>Qui sommes-nous ?</h2>
+        <p>
+            Nous sommes une agence de location de voitures basée à Agadir.
+            Nous proposons une large gamme de véhicules adaptés à tous les besoins et budgets.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><i class="fa-solid fa-users"></i>Notre mission</h2>
+        <p>
+            Notre objectif est de vous offrir un service simple, rapide et fiable
+            pour vos déplacements en toute tranquillité.
+            Avec Krigo, profitez de la meilleure localisation de voitures à Agadir.
+            Équipés des dernières technologies, vous assure un trajet élégant et confortable pour découvrir en toute sécurité la ville et ses environs.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><i class="fa-solid fa-user-tie"></i>Nos services</h2>
+        <ul>
+            <li><i class="fa-solid fa-clock"></i>Location de voitures à court et long terme</li>
+            <li><i class="fa-solid fa-shield-halved"></i>Livraison à l’aéroport ou à l’hôtel</li>
+            <li><i class="fa-solid fa-star"></i>Voitures économiques et de luxe</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2><i class="fa-solid fa-thumbs-up"></i>Pourquoi nous choisir ?</h2>
+        <ul>
+            <li><i class="fa-solid fa-money-bill-wave"></i>Prix compétitifs</li>
+            <li><i class="fa-solid fa-headset"></i>Service client disponible</li>
+            <li><i class="fa-solid fa-car-side"></i>Véhicules propres et bien entretenus</li>
+            <li><i class="fa-solid fa-map-location-dot"></i>Livraison de voitures partout au Maroc – 24h/24 et 7j/7</li>
+            <li><i class="fa-solid fa-bolt"></i>Réservation simple et rapide</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

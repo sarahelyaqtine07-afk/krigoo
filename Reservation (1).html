@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', serif;
+}
+
+body{
+    background: #ffffff;
+}
+
+/* دوائر تحريك خلفية */
+header::before, header::after{
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(26,63,102,0.1);
+    width: 120px;
+    height: 120px;
+    animation: move 8s infinite linear;
+}
+
+header::after{
+    width: 160px;
+    height: 160px;
+    left: 80%;
+    top: 20px;
+    animation-duration: 12s;
+}
+
+@keyframes move{
+    0%{transform: translate(0,0);}
+    50%{transform: translate(-30px,30px);}
+    100%{transform: translate(0,0);}
+}
+
+/* CARD */
+.c{
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(5px);
+    margin: 50px auto;
+    padding: 30px;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease;
+    transition: all 0.3s ease;
+}
+
+.c:hover{
+    background: #c0c0c0;
+    transform: scale(1.02);
+}
+
+/* HEADINGS */
+h2{
+    text-align: center;
+    color: #1a3f66;
+    margin-bottom: 15px;
+}
+
+/* LABELS */
+label{
+    display: block;
+    text-align: center;
+    color: #1a3f66;
+    margin-top: 10px;
+}
+
+/* INPUTS & SELECTS */
+select, input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    margin-top: 5px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    transition: all 0.3s ease;
+}
+
+select:hover, input:hover{
+    background: #eff0f0;
+    transform: scale(1.02);
+}
+
+select:focus, input:focus{
+    outline: none;
+    border-color: #1a3f66;
+    box-shadow: 0 0 5px #1a3f66;
+}
+
+/* FLEX ROWS */
+.r{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.r .i-g{
+    flex: 1;
+}
+
+/* BUTTON */
+.button{
+    margin-top: 20px;
+    padding: 12px;
+    background: #1a3f66;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.button:hover{
+    background: #133152;
+    transform: scale(1.05);
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div class="c">
+    <h2>Louer une voiture</h2>
+    
+    <div class="i-g">
+        <label>Lieu de départ :</label>
+        <select id="depart">
+            <option>Aéroport Agadir-Al Massira</option>
+            <option>Aéroport Marrakech-Ménara</option>
+            <option>Aéroport Casablanca Mohammed V</option>
+            <option>Aéroport Essaouira-Mogador</option>
+            <option>Aéroport Rabat-Salé</option>
+            <option>Aéroport Tangier Ibn Batouta</option>
+            <option>Aéroport Gelmim</option>
+            <option>Aéroport Laayoun Hassan 1</option>
+        </select>
+    </div>
+
+    <div class="i-g">
+        <label>Lieu de retour :</label>
+        <select id="retour">
+            <option>Même lieu de départ</option>
+            <option>Aéroport Agadir-Al Massira</option>
+            <option>Aéroport Marrakech-Ménara</option>
+            <option>Aéroport Casablanca Mohammed V</option>
+            <option>Aéroport Essaouira-Mogador</option>
+            <option>Aéroport Rabat-Salé</option>
+            <option>Aéroport Tangier Ibn Batouta</option>
+            <option>Aéroport Gelmim</option>
+            <option>Aéroport Laayoun Hassan 1</option>
+        </select>
+    </div>
+
+    <div class="r">
+        <div class="i-g">
+            <label>Date de départ :</label>
+            <input type="date">
+        </div>
+        <div class="i-g">
+            <label>Date de retour :</label>
+            <input type="date">
+        </div>
+    </div>
+
+    <div class="r">
+        <div class="i-g">
+            <label>Temps de départ :</label>
+            <input type="time">
+        </div>
+        <div class="i-g">
+            <label>Temps de retour :</label>
+            <input type="time">
+        </div>
+    </div>
+    <a href="page.html">
+    <button class="button" type="submit">Réserver</button>
+    </a>
+</div>
+
+</body>
+</html>

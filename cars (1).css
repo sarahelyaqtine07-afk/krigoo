@@ -1,0 +1,336 @@
+/* STYLES GÉNÉRAUX ET TRANSITIONS */
+
+* {
+  transition: all 0.3s ease;
+  /* Transition fluide pour toutes les propriétés */
+  font-family: 'Playfair Display', serif;
+  /* Police élégante pour tout le site */
+}
+
+body {
+  background: #e0e0e0;
+  /* Couleur de fond générale */
+  margin: 0;
+  /* Supprime les marges par défaut */
+}
+
+
+/* HEADER : vidéo de fond et overlay sombre */
+
+.header {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  /* Coupe tout ce qui dépasse */
+}
+
+.header-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 102, 255, 0.13);
+  /* Overlay bleu clair semi-transparent */
+  z-index: 1;
+  /* Au-dessus de la vidéo */
+}
+
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* La vidéo couvre tout le header */
+  z-index: 0;
+  /* Derrière le overlay et le texte */
+}
+
+
+/* TITRES ET TEXTE */
+
+h2 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.car-card h3 {
+  font-size: 20px;
+  opacity: 0.9;
+  color: #1a3f66;
+  /* Bleu foncé */
+}
+
+p {
+  opacity: 0.8;
+  /* Texte légèrement transparent */
+}
+
+
+/* FILTRES DES VOITURES */
+
+.filter {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  /* Centrer les boutons */
+  gap: 15px;
+  /* Espacement entre boutons */
+}
+
+.filters-section {
+  position: sticky;
+  /* Reste collé en haut lors du scroll */
+  top: 0;
+  z-index: 10;
+  background-color: #1a3f66;
+  /* Couleur sombre pour le fond des filtres */
+  padding: 6px 0;
+}
+
+/* Boutons de filtre */
+.filter-btn {
+  background: transparent;
+  border: none;
+  color: #d1d5db;
+  /* Gris clair */
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  padding: 10px 15px;
+}
+
+/* Ligne animée sous le bouton */
+.filter-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background: #2563eb;
+  /* Bleu vif */
+  box-shadow: 0 0 8px #2563eb;
+  transition: 0.3s;
+}
+
+/* Ligne visible au hover */
+.filter-btn:hover::after {
+  width: 100%;
+}
+
+/* Texte devient blanc au hover */
+.filter-btn:hover {
+  color: white;
+}
+
+/* Bouton actif */
+.filter-btn.active {
+  color: white;
+  text-shadow: 0 0 5px #2563eb;
+  /* Petit glow */
+}
+
+/* Underline actif toujours visible */
+.filter-btn.active::after {
+  width: 100%;
+}
+
+
+/* GRID DES VOITURES */
+
+.cars {
+  display: flex;
+  flex-wrap: wrap;
+  /* Les cartes s'adaptent en ligne ou colonne */
+  justify-content: center;
+  gap: 20px;
+  /* Espacement entre les cartes */
+}
+
+/* Prix */
+.cars h4 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1a3f66;
+}
+
+
+/* CARDS VOITURES */
+
+.car-card {
+  background-color: #f0f0f0;
+  /* Fond clair pour chaque carte */
+  box-shadow: 10px 10px 20px rgba(70, 71, 71, 0.582);
+  /* Ombre */
+  width: 400px;
+  height: 500px;
+  margin: 20px;
+  padding: 10px;
+  text-align: center;
+  border-radius: 20px;
+  border: none;
+  color: white;
+  position: relative;
+  backdrop-filter: blur(8px);
+  /* Effet de flou derrière la carte */
+}
+
+/* Description */
+.car-card p {
+  color: #0d0d0e;
+  /* Texte noir */
+}
+
+/* Hover animation pour les cartes */
+.car-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(70, 71, 71, 0.582);
+}
+
+/* Badge "Disponible" sur chaque carte */
+.car-card::before {
+  content: "Disponible";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #28a745;
+  /* Vert */
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* IMAGE DES VOITURES */
+
+.cars img {
+  width: 250px;
+  filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 1));
+}
+
+/* Effet zoom au hover sur image */
+.car-card img:hover {
+  transform: scale(1.5);
+}
+
+
+/* BOUTONS "Savoir plus" */
+
+.btn {
+  background: #1a3f66;
+  border: none;
+  padding: 10px 15px;
+  margin: -20px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: #1b398b;
+  /* Bleu plus foncé */
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.5);
+}
+
+
+/* FOOTER */
+
+footer {
+  background: #111;
+  color: white;
+  padding: 40px 20px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-section h3 {
+  margin-bottom: 10px;
+  color: #60a5fa;
+  /* Bleu */
+}
+
+/* Liens dans le footer */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin: 8px 0;
+}
+
+.footer-section ul li a {
+  color: #d1d5db;
+  text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+  color: #2563eb;
+  /* Bleu vif au hover */
+}
+
+/* Bas du footer */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  color: #9ca3af;
+}
+
+
+/* MEDIA QUERIES : responsive pour tablettes et mobiles */
+
+@media (max-width: 768px) {
+  .cars {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .filter {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* STYLES POUR LES NOTES ET ÉTOILES DES VOITURES */
+
+.rating div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.stars {
+  color: #f5b301;
+  /* couleur des étoiles */
+  font-size: 16px;
+}
+
+.score {
+  background: #111;
+  color: white;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 10px;
+}

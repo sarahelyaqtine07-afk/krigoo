@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    background: #ffffff;
+}
+
+/* HEADER */
+header{
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1{
+    font-size: 2.2rem;
+    color: #1a3f66;
+}
+
+header i{
+    color: #ffcc00;
+}
+
+/* دوائر */
+header::before, header::after{
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(26,63,102,0.1);
+    width: 120px;
+    height: 120px;
+    animation: move 8s infinite linear;
+}
+
+header::after{
+    width: 160px;
+    height: 160px;
+    left: 80%;
+    top: 20px;
+    animation-duration: 12s;
+}
+
+@keyframes move{
+    0%{transform: translate(0,0);}
+    50%{transform: translate(-30px,30px);}
+    100%{transform: translate(0,0);}
+}
+
+/* CARD */
+.container{
+    display: flex;
+    justify-content: center;
+}
+
+.box{
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(5px);
+    width: 380px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.box:hover{
+    transform: scale(1.02);
+    background-color: #c0c0c0;
+}
+
+/* TEXT */
+h2{
+    text-align: center;
+    color: #1a3f66;
+}
+
+p{
+    text-align: center;
+    font-size: 14px;
+}
+
+/* INPUT */
+.input-group{
+    position: relative;
+    margin: 12px 0;
+    
+    
+}
+
+
+.input-group i{
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1a3f66;
+}
+
+.input-group .eye{
+    right: 10px;
+    left: auto;
+    cursor: pointer;
+}
+
+input{
+    width: 80%;
+    padding: 10px 35px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    font-family: inherit;
+}
+
+input:focus{
+    outline: none;
+    border-color: #1a3f66;
+}
+
+/* BUTTON */
+.button{
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    background: #1a3f66;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.button:hover{
+    background: #133152;
+}
+
+/* SOCIAL */
+.social{
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.social button{
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: white;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1><i class="fa-solid fa-user"></i> Connexion</h1>
+</header>
+
+<div class="container">
+<div class="box">
+
+    <h2>Se Connecter</h2>
+    <p>Connectez-vous pour continuer</p>
+
+    <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" placeholder="Nom & Prénom">
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" placeholder="Adresse e-mail">
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="password" placeholder="Mot de passe">
+        <i class="fa-solid fa-eye eye" id="togglePassword"></i>
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-phone"></i>
+        <input type="tel" placeholder="Numéro du téléphone">
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-calendar"></i>
+        <input type="number" placeholder="Âge">
+    </div>
+
+    <button class="button" >Continuer</button>
+
+    <div class="social">
+        <button><i class="fa-brands fa-google"></i></button>
+        <button><i class="fa-brands fa-facebook"></i></button>
+    </div>
+
+</div>
+</div>
+
+<script>
+const inputs = document.querySelectorAll("input");
+const button = document.querySelector(".button");
+
+// ENTER NAVIGATION
+inputs.forEach((input, index) => {
+    input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            let next = inputs[index + 1];
+            if (next) next.focus();
+        }
+    });
+});
+
+// SHOW PASSWORD
+const toggle = document.getElementById("togglePassword");
+const password = document.getElementById("password");
+
+toggle.addEventListener("click", () => {
+    if(password.type === "password"){
+        password.type = "text";
+        toggle.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        password.type = "password";
+        toggle.classList.replace("fa-eye-slash", "fa-eye");
+    }
+});
+
+// VALIDATION + LOADING
+button.addEventListener("click", function(){
+    let values = [...inputs].map(i => i.value.trim());
+
+    if(values.includes("")){
+        alert("⚠️ Remplissez tous les champs !");
+        return;
+    }
+
+    if(!values[1].includes("@")){
+        alert("⚠️ Email invalide !");
+        return;
+    }
+
+    if(values[2].length < 6){
+        alert("⚠️ Mot de passe trop court !");
+        return;
+    }
+
+    button.innerText = "Chargement...";
+    button.style.opacity = "0.7";
+
+    setTimeout(() => {
+        button.innerText = "✔ Succès";
+        button.style.background = "green";
+        
+        setTimeout(()=>{
+            window.location.href = "reservation.html";
+        },1000);
+
+    },1500);
+});
+</script>
+
+</body>
+</html>

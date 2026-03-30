@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KriGo - Location de voitures au Maroc</title>
+  <!-- Lien vers le fichier CSS principal (cars.css) -->
+  <link rel="stylesheet" href="cars.css">
+  <style>
+    /* ===== STYLES SPÉCIFIQUES À LA PAGE D'ACCUEIL ===== */
+    /* Ces styles complètent cars.css sans le modifier */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      background: #e0e0e0;
+    }
+
+    /* Barre de navigation fixe */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      padding: 15px 10%;
+      background-color: rgba(155, 178, 202, 0.85);
+      backdrop-filter: blur(8px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1e3a8a;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .logo:hover {
+      text-shadow: 0 0 5px #2563eb;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .norm,
+    .reserver {
+      text-decoration: none;
+      color: #1a2c3e;
+      padding: 10px 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .norm:hover {
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+      transform: translateY(-2px);
+      color: #1e3a8a;
+    }
+
+    .reserver {
+      background: #1e3a8a;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .reserver:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Section principale hero */
+    .principale {
+      height: 100vh;
+      width: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80") no-repeat center center/cover;
+      display: flex;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      margin-top: 0;
+      position: relative;
+    }
+
+    .content {
+      text-align: center;
+      max-width: 850px;
+      padding: 20px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .titre {
+      font-size: 62px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: white;
+      text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.7);
+      margin-bottom: 25px;
+    }
+
+    .description {
+      color: white;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.5);
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      font-size: 1.2rem;
+      border-rad ius: 20px;
+      padding: 20px 25px;
+      line-height: 1.6;
+    }
+
+    /* Barre de recherche stylisée */
+    .search {
+      margin-top: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 20px 30px;
+      border-radius: 60px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: 0.3s;
+    }
+
+    .search:hover {
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .search select {
+      border: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      outline: none;
+      width: 260px;
+      background: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #1a3f66;
+      transition: 0.2s;
+    }
+
+    .search select:focus {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+    }
+
+    .search button {
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .search button:hover {
+      background: #2563eb;
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Sections communes */
+    .welcome {
+      text-align: center;
+      padding: 70px 20px;
+      background: #f4f6f9;
+    }
+
+    .welcome h3 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #1a3f66;
+    }
+
+    .welcome h4 {
+      font-size: 22px;
+      color: #2563eb;
+      margin-bottom: 12px;
+    }
+
+    .advantages, .steps-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 35px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .bloc, .step {
+      flex: 1 1 240px;
+      background-color: #fff;
+      padding: 30px 20px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .bloc:hover, .step:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      background: #ffffff;
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    .bloc h3, .step h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+      color: #1e3a8a;
+    }
+
+    .btn-see-cars {
+      display: inline-block;
+      background-color: #1e3a8a;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s;
+      margin-top: 30px;
+      font-size: 1.1rem;
+    }
+
+    .btn-see-cars:hover {
+      background-color: #2563eb;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-see-cars .arrow {
+      margin-left: 8px;
+      transition: margin-left 0.3s;
+    }
+
+    .btn-see-cars:hover .arrow {
+      margin-left: 15px;
+    }
+
+    /* Grille des voitures populaires */
+    .cars-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px auto;
+      max-width: 1300px;
+    }
+
+    .car-card-mini {
+      background: white;
+      width: 280px;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .car-card-mini:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .car-card-mini img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+
+    .car-card-mini h3 {
+      margin: 18px 0 8px;
+      color: #1a3f66;
+    }
+
+    .car-card-mini p {
+      font-weight: bold;
+      color: #2563eb;
+      font-size: 18px;
+      margin: 8px 0;
+    }
+
+    .btn-mini {
+      display: inline-block;
+      background: #1e3a8a;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .btn-mini:hover {
+      background: #2563eb;
+    }
+
+    .button-container {
+      text-align: center;
+      margin: 20px 0 30px;
+    }
+
+    /* Footer (complément cars.css) */
+    footer {
+      background: #111;
+      color: white;
+      padding: 40px 20px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .footer-section h2, .footer-section h3 {
+      margin-bottom: 15px;
+      color: #60a5fa;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin: 10px 0;
+    }
+
+    .footer-section ul li a {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .footer-section ul li a:hover {
+      color: #2563eb;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 5%;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .titre {
+        font-size: 38px;
+      }
+      .search {
+        flex-direction: column;
+        width: 90%;
+        border-radius: 30px;
+        padding: 20px;
+      }
+      .search select, .search button {
+        width: 100%;
+      }
+      .description {
+        font-size: 1rem;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de navigation fixe -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">KriGo</a>
+    <ul class="nav-links">
+      <li><a href="page.html" class="norm">Accueil</a></li>
+      <li><a href="contact.html" class="norm">À propos</a></li>
+      <li><a href="contactt.html" class="norm">Contact</a></li>
+      <li><a href="cars.html" class="norm">Nos voitures</a></li>
+      <li><a href="Reservation.html" class="reserver">Réserver maintenant</a></li>
+    </ul>
+  </nav>
+
+  <!-- Section hero avec recherche -->
+  <section class="principale">
+    <div class="content">
+      <h1 class="titre">Louez votre voiture en toute simplicité</h1>
+      <div class="description">
+        Votre solution de location de voitures au Maroc. Large gamme de véhicules récents : citadines économiques, berlines élégantes, SUV spacieux.
+        Service flexible, réservation rapide en ligne.
+      </div>
+      <div class="search">
+        <div class="input-group">
+          <select id="carselect" aria-label="Sélectionnez une voiture">
+            <option value="">-- Sélectionnez un modèle --</option>
+            <option value="toyota">Toyota Corolla</option>
+            <option value="honda">Honda Civic</option>
+            <option value="renault">Renault Clio</option>
+            <option value="peugeot">Peugeot 3008</option>
+            <option value="hyundai">Hyundai i10</option>
+            <option value="kia">Kia Picanto</option>
+            <option value="fiat">Fiat 500</option>
+            <option value="seat">Seat Ibiza</option>
+            <option value="dacia">Dacia Duster</option>
+            <option value="nissan">Nissan Qashqai</option>
+            <option value="vw">Volkswagen Tiguan</option>
+            <option value="bmw">BMW Série 5</option>
+            <option value="mercedes">Mercedes Classe C</option>
+            <option value="audi">Audi A4</option>
+          </select>
+        </div>
+        <button id="searchBtn">🔍 Rechercherr</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome section -->
+  <div class="welcome" id="about">
+    <h3>Bienvenue chez KriGo Maroc</h3>
+    <h4>Location de voitures à Agadir avec des prix avantageux</h4>
+    <p>⭐ Plus de 100k clients satisfaits • Service premium 24/7 ⭐</p>
+  </div>
+
+  <!-- Avantages -->
+  <section style="padding: 60px 20px; background: #eef2f7;">
+    <h2 style="text-align:center; margin-bottom:50px; color:#1a3f66;">Pourquoi nous choisir ?</h2>
+    <div class="advantages">
+      <div class="bloc">
+        <span class="icon">🚗</span>
+        <h3>Large choix</h3>
+        <p>Citadines, SUV, berlines de luxe — trouvez le véhicule idéal.</p>
+      </div>
+      <div class="bloc">
+        <span class="icon">💸</span>
+        <h3>Prix abordables</h3>
+        <p>Les meilleurs tarifs garantis, sans frais cachés.</p>
+      </div>
+      <div class="bloc">
+        <span class="icon">⚡</span>
+        <h3>Réservation rapide</h3>
+        <p>En quelques clics, votre voiture est prête.</p>
+      </div>
+      <div class="bloc">
+        <span class="icon">🛠️</span>
+        <h3>Assistance 24/7</h3>
+        <p>Une équipe dédiée pour vous accompagner.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="how-it-works" style="background: white; padding: 60px 20px;">
+    <h2 style="text-align:center; margin-bottom:50px; color:#1a3f66;">Comment ça marche ?</h2>
+    <div class="steps-container">
+      <div class="step">
+        <h3>📱 1. Choisissez</h3>
+        <p>Sélectionnez votre voiture parmi notre flotte variée.</p>
+      </div>
+      <div class="step">
+        <h3>✅ 2. Réservez</h3>
+        <p>Remplissez vos informations en toute sécurité.</p>
+      </div>
+      <div class="step">
+        <h3>🚘 3. Récupérez</h3>
+        <p>Prenez livraison à l'agence ou à l'aéroport.</p>
+      </div>
+      <div class="step">
+        <h3>🏁 4. Profitez</h3>
+        <p>Retour facile et paiement transparent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Véhicules les plus demandés -->
+  <section style="padding: 60px 20px; background: #f8fafc;">
+    <h2 style="text-align:center; margin-bottom:45px; color:#1a3f66;">🔥 Nos véhicules les plus demandés</h2>
+    <div class="cars-showcase">
+      <div class="car-card-mini">
+        <img src="Toyota2.PNG" alt="Toyota Corolla">
+        <h3>Toyota Corolla</h3>
+        <p>350 MAD / jour</p>
+        <a href="details.html?car=toyota" class="btn-mini">Voir détails</a>
+      </div>
+      <div class="car-card-mini">
+        <img src="Seat Ibiza2.PNG" alt="Seat Ibiza">
+        <h3>Seat Ibiza</h3>
+        <p>320 MAD / jour</p>
+        <a href="details.html?car=seat" class="btn-mini">Voir détails</a>
+      </div>
+      <div class="car-card-mini">
+        <img src="honda2.PNG" alt="Honda Civic">
+        <h3>Honda Civic</h3>
+        <p>400 MAD / jour</p>
+        <a href="details.html?car=honda" class="btn-mini">Voir détails</a>
+      </div>
+      <div class="car-card-mini">
+        <img src="renault2.PNG" alt="Renault Clio">
+        <h3>Renault Clio</h3>
+        <p>300 MAD / jour</p>
+        <a href="details.html?car=renault" class="btn-mini">Voir détails</a>
+      </div>
+    </div>
+    <div class="button-container">
+      <a href="cars.html" class="btn-see-cars">
+        Voir toutes nos voitures <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer complet -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h2>KriGo</h2>
+        <p>Location de voitures simple, rapide et fiable au Maroc.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Liens utiles</h3>
+        <ul>
+          <li><a href="page.html">Accueil</a></li>
+          <li><a href="cars.html">Nos voitures</a></li>
+          <li><a href="contactt.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>📞 +212 6 00 00 00 00</p>
+        <p>📧 contact@krigo.ma</p>
+        <p>📍 Agadir, Maroc</p>
+      </div>
+      <div class="footer-section">
+        <h3>Suivez-nous</h3>
+        <p>📘 Facebook</p>
+        <p>📸 Instagram</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 KriGo - Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <!-- Script pour la barre de recherche -->
+  <script>
+    const searchBtn = document.getElementById("searchBtn");
+    const carSelect = document.getElementById("carselect");
+
+    if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const selectedCar = carSelect.value;
+        if (selectedCar && selectedCar !== "") {
+          window.location.href = `details.html?car=${selectedCar}`;
+        } else {
+          alert("Veuillez sélectionner un modèle de voiture pour voir les détails et réserver.");
+        }
+      });
+    }
+
+    // Optionnel: appui sur Entrée dans le select pour lancer la recherche
+    carSelect.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        searchBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

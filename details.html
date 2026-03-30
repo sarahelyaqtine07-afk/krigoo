@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Détails voiture</title>
+  <style>
+    /* STYLE GLOBAL DU BODY */
+    body {
+      background: #e0e0e0;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    /* CONTENEUR PRINCIPAL */
+    .details-container {
+      max-width: 500px;
+      margin: 50px auto;
+      background-color: #f0f0f0;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(31, 53, 75, 0.63);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    /* Animation fade-in du conteneur */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* IMAGE DE LA VOITURE */
+    .details-container img {
+      max-width: 100%;
+      border-radius: 8px;
+      filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 1));
+      margin: 15px 0;
+      transition: 0.3s;
+    }
+
+    /* Légère mise à l’échelle au survol */
+    .details-container img:hover {
+      transform: scale(1.03);
+    }
+
+    /* TITRES ET DESCRIPTION */
+    h2 {
+      margin-top: 0;
+      color: #1a3f66;
+    }
+
+    .rating {
+      margin: 10px 0;
+    }
+
+    .rating .score {
+      background: #111;
+      color: white;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+
+    .rating .stars {
+      color: #f5b301;
+      font-size: 20px;
+    }
+
+    .details-container p {
+      background: rgba(63, 61, 61, 0.377);
+      padding: 15px;
+      border-radius: 10px;
+      line-height: 1.6;
+    }
+
+    .details-container h3 {
+      color: #1a3f66;
+    }
+
+    .details-container h4 {
+      color: #6c88a7;
+    }
+
+    /* LISTE DES DÉTAILS TECHNIQUES */
+    .details-container ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    .details-container li {
+      background: #524e4e63;
+      border: 1px solid #c1c5c5;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      color: #faf6f6;
+      position: relative;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+
+    .details-container li:hover {
+      border-color: #bec1c4;
+      box-shadow: 0 0 10px rgba(18, 37, 59, 0.726);
+      transform: translateX(5px);
+    }
+
+    /* BOUTONS ACTIONS */
+    .back-btn,
+    .book-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .back-btn {
+      background-color: #1a3f66;
+    }
+
+    .back-btn:hover {
+      background-color: #7090cc;
+    }
+
+    .book-btn {
+      background-color: #08cc18;
+      margin-left: 50px;
+    }
+
+    .book-btn:hover {
+      background-color: #5ece47;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="details-container" id="details-container">
+    <!-- Contenu généré par JS -->
+  </div>
+
+  <script>
+    // 1. RÉCUPÉRER LE PARAMÈTRE "car" DE L'URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const carName = urlParams.get('car');
+
+    // 2. DONNÉES DE TOUTES LES VOITURES
+    const carsData = {
+      toyota: {
+        name: "Toyota Corolla",
+        img: "Toyota2.PNG",
+        price: "350 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Compacte, fiable et économique, idéale pour la ville et les trajets quotidiens.",
+        details: ["Moteur : 1.6L", "Transmission : Manuelle", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      },
+      honda: {
+        name: "Honda Civic",
+        img: "honda2.PNG",
+        price: "400 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Moderne et dynamique, parfaite pour une conduite agréable en ville comme sur route.",
+        details: ["Moteur : 1.5L Turbo", "Transmission : Automatique", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      },
+      renault: {
+        name: "Renault Clio",
+        img: "renault2.PNG",
+        price: "300 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Petite et maniable, économique pour les déplacements urbains quotidiens.",
+        details: ["Moteur : 1.2L", "Transmission : Manuelle", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      },
+      peugeot: {
+        name: "Peugeot 3008",
+        img: "peugeot2.PNG",
+        price: "450 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "SUV élégant et confortable, idéal pour les familles et les longs trajets.",
+        details: ["Moteur : 1.6L Diesel", "Transmission : Automatique", "Carburant : Diesel", "Places : 5", "Climatisation : Oui"]
+      },
+      hyundai: {
+        name: "Hyundai i10",
+        img: "hyundai i102.PNG",
+        price: "280 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Idéale pour la ville, économique et compacte.",
+        details: ["Moteur : 1.0L", "Transmission : Manuelle", "Carburant : Essence", "Places : 4", "Climatisation : Oui"]
+      },
+      kia: {
+        name: "Kia Picanto",
+        img: "Kia Picanto2.PNG",
+        price: "270 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Petite voiture pratique et facile à conduire.",
+        details: ["Moteur : 1.0L", "Transmission : Manuelle", "Carburant : Essence", "Places : 4", "Climatisation : Oui"]
+      },
+      fiat: {
+        name: "Fiat 500",
+        img: "fiat 5002.PNG",
+        price: "300 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Stylée et parfaite pour les petits trajets.",
+        details: ["Moteur : 1.2L", "Transmission : Manuelle", "Carburant : Essence", "Places : 4", "Climatisation : Oui"]
+      },
+      seat: {
+        name: "Seat Ibiza",
+        img: "Seat Ibiza2.PNG",
+        price: "320 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Jeune et dynamique avec bonne consommation.",
+        details: ["Moteur : 1.0L", "Transmission : Manuelle", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      },
+      dacia: {
+        name: "Dacia Duster",
+        img: "Dacia Duster2.PNG",
+        price: "420 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Robuste et adapté aux longs trajets.",
+        details: ["Moteur : 1.5L Diesel", "Transmission : Manuelle", "Carburant : Diesel", "Places : 5", "Climatisation : Oui"]
+      },
+      nissan: {
+        name: "Nissan Qashqai",
+        img: "nissan2.PNG",
+        price: "500 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Confort et espace pour toute la famille.",
+        details: ["Moteur : 1.3L Turbo", "Transmission : Automatique", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      },
+      vw: {
+        name: "Volkswagen Tiguan",
+        img: "VW Tiguan2.PNG",
+        price: "550 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "SUV moderne avec technologie avancée.",
+        details: ["Moteur : 2.0L Diesel", "Transmission : Automatique", "Carburant : Diesel", "Places : 5", "Climatisation : Oui"]
+      },
+      bmw: {
+        name: "BMW Série 5",
+        img: "BMW 52.PNG",
+        price: "950 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Confort premium et performance.",
+        details: ["Moteur : 2.0L Turbo", "Transmission : Automatique", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      },
+      mercedes: {
+        name: "Mercedes Classe C",
+        img: "mercedes2.PNG",
+        price: "900 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Élégante avec technologie moderne.",
+        details: ["Moteur : 2.0L Turbo", "Transmission : Automatique", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      },
+      audi: {
+        name: "Audi A4",
+        img: "Audi A42.PNG",
+        price: "920 MAD / jour",
+        rating: "★★★★☆",
+        score: "4.0",
+        description: "Luxe discret et conduite confortable.",
+        details: ["Moteur : 2.0L Turbo", "Transmission : Automatique", "Carburant : Essence", "Places : 5", "Climatisation : Oui"]
+      }
+    };
+    // 3. SÉLECTION DU CONTENEUR
+    const container = document.getElementById("details-container");
+    // 4. AFFICHER LES DÉTAILS DE LA VOITURE SI VALIDE
+    if (carName && carsData[carName]) {
+      const car = carsData[carName];
+      // Injection HTML dynamique dans le conteneur
+      container.innerHTML = `
+        <h2>${car.name}</h2>
+        <img src="${car.img}" alt="${car.name}">
+        <div class="rating">
+          <span class="stars">${car.rating}</span>
+          <span class="score">${car.score}</span>
+        </div>
+        <p>${car.description}</p>
+        <h4>Prix : ${car.price}</h4>
+        <h3>Détails techniques :</h3>
+        <ul>
+          ${car.details.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+        <div class="actions">
+          <a href="cars.html" class="back-btn">← Retour</a>
+          <a href="connexion.html" class="book-btn">Réserver maintenant</a>
+        </div>
+      `; 
+    } else {
+      // Si le paramètre est invalide ou absent, afficher un message
+      container.innerHTML = `
+        <p>Voiture non trouvée.</p>
+        <a href='cars.html' class='back-btn'>← Retour aux voitures</a>
+      `;
+    }
+  </script>
+
+</body>
+
+</html>

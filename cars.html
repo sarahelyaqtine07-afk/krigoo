@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Nos voitures</title>
+  <!-- Lien vers le fichier CSS principal -->
+  <link rel="stylesheet" href="cars.css">
+</head>
+
+<body>
+
+
+  <!-- HEADER : vidéo de fond et overlay sombre -->
+
+  <header class="header">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="16815342-uhd_3840_1608_24fps.mp4" type="video/mp4">
+    </video>
+    <div class="header-bg"></div>
+  </header>
+
+
+  <!-- SECTION FILTRES : boutons pour filtrer les voitures par catégorie -->
+
+  <section class="filters-section">
+    <nav class="filter">
+      <button class="filter-btn active" data-category="all">Toutes</button>
+      <button class="filter-btn" data-category="economy">Économique</button>
+      <button class="filter-btn" data-category="luxury">Luxe</button>
+      <button class="filter-btn" data-category="suv">SUV</button>
+    </nav>
+  </section>
+
+  <!-- ===================== -->
+  <!-- SECTION VOITURES : chaque voiture est une carte avec image, nom, note, description, prix et bouton vers détails -->
+  <!-- ===================== -->
+  <section class="cars" id="cars">
+
+    <!-- Exemple d'une carte voiture -->
+    <div class="car-card" data-category="economy">
+      <img src="Toyota2.PNG" width="280px" alt="Toyota Corolla">
+      <h3>Toyota Corolla</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Compacte, fiable et économique, idéale pour la ville et les trajets quotidiens.</p>
+      <h4>350 MAD / jour</h4>
+      <a href="details.html?car=toyota" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="economy">
+      <img src="honda2.PNG" width="280px" alt="Honda Civic">
+      <h3>Honda Civic</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Moderne et dynamique, parfaite pour une conduite agréable en ville comme sur route.</p>
+      <h4>400 MAD / jour</h4>
+      <a href="details.html?car=honda" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="economy">
+      <img src="renault2.PNG" width="280px" alt="Renault Clio">
+      <h3>Renault Clio</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Petite et maniable, économique pour les déplacements urbains quotidiens.</p>
+      <h4>300 MAD / jour</h4>
+      <a href="details.html?car=renault" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="suv">
+      <img src="peugeot2.PNG" width="280px" alt="Peugeot 3008">
+      <h3>Peugeot 3008</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>SUV élégant et confortable, idéal pour les familles et les longs trajets.</p>
+      <h4>450 MAD / jour</h4>
+      <a href="details.html?car=peugeot" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="economy">
+      <img src="hyundai i102.PNG" width="280px" alt="Hyundai i10">
+      <h3>Hyundai i10</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Idéale pour la ville, économique et compacte.</p>
+      <h4>280 MAD / jour</h4>
+      <a href="details.html?car=hyundai" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="economy">
+      <img src="Kia Picanto2.PNG" width="280px" alt="Kia Picanto">
+      <h3>Kia Picanto</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Petite voiture pratique et facile à conduire.</p>
+      <h4>270 MAD / jour</h4>
+      <a href="details.html?car=kia" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="economy">
+      <img src="fiat 5002.PNG" width="280px" alt="Fiat 500">
+      <h3>Fiat 500</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Stylée et parfaite pour les petits trajets.</p>
+      <h4>300 MAD / jour</h4>
+      <a href="details.html?car=fiat" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="economy">
+      <img src="Seat Ibiza2.PNG" width="280px" alt="Seat Ibiza">
+      <h3>Seat Ibiza</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Jeune et dynamique avec bonne consommation.</p>
+      <h4>320 MAD / jour</h4>
+      <a href="details.html?car=seat" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="suv">
+      <img src="Dacia Duster2.PNG" width="280px" alt="Dacia Duster">
+      <h3>Dacia Duster</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Robuste et adapté aux longs trajets.</p>
+      <h4>420 MAD / jour</h4>
+      <a href="details.html?car=dacia" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="suv">
+      <img src="nissan2.PNG" width="280px" alt="Nissan Qashqai">
+      <h3>Nissan Qashqai</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Confort et espace pour toute la famille.</p>
+      <h4>500 MAD / jour</h4>
+      <a href="details.html?car=nissan" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="suv">
+      <img src="VW Tiguan2.PNG" width="280px" alt="Volkswagen Tiguan">
+      <h3>Volkswagen Tiguan</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>SUV moderne avec technologie avancée.</p>
+      <h4>550 MAD / jour</h4>
+      <a href="details.html?car=vw" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="luxury">
+      <img src="BMW 52.PNG" width="280px" alt="BMW Série 5">
+      <h3>BMW Série 5</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Confort premium et performance.</p>
+      <h4>950 MAD / jour</h4>
+      <a href="details.html?car=bmw" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="luxury">
+      <img src="mercedes2.PNG" width="280px" alt="Mercedes Classe C">
+      <h3>Mercedes Classe C</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Élégante avec technologie moderne.</p>
+      <h4>900 MAD / jour</h4>
+      <a href="details.html?car=mercedes" class="btn">Savoir plus</a>
+    </div>
+
+    <div class="car-card" data-category="luxury">
+      <img src="Audi A42.PNG" width="280px" alt="Audi A4">
+      <h3>Audi A4</h3>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span class="score">4.0</span>
+      </div>
+      <p>Luxe discret et conduite confortable.</p>
+      <h4>920 MAD / jour</h4>
+      <a href="details.html?car=audi" class="btn">Savoir plus</a>
+    </div>
+
+  </section>
+
+
+  <!-- SCRIPT : JavaScript pour le filtre des voitures -->
+
+  <script src="cars.js"></script>
+
+
+  <!-- FOOTER : informations contact et réseaux sociaux -->
+
+  <footer>
+    <div class="footer-container">
+
+      <!-- LOGO / DESCRIPTION -->
+      <div class="footer-section">
+        <h2>KriGo</h2>
+        <p>Location de voitures simple, rapide et fiable au Maroc.</p>
+      </div>
+
+      <!-- LIENS UTILES -->
+      <div class="footer-section">
+        <h3>Liens utiles</h3>
+        <ul>
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Voitures</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>📞 +212 6 00 00 00 00</p>
+        <p>📧 contact@autodrive.ma</p>
+        <p>📍 Agadir, Maroc</p>
+      </div>
+
+      <!-- RESEAUX SOCIAUX -->
+      <div class="footer-section">
+        <h3>Suivez-nous</h3>
+        <p>Facebook</p>
+        <p>Instagram</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 KriGo - Tous droits réservés</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
